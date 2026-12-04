@@ -6,3 +6,13 @@ sloty:
   pomijaj-creative: true
   # Kolko myszy w przod ze slotu 9 przeskakuje na slot 5.
   zawijanie-kolkiem: true
+menu-ekwipunku:
+  # Ikony w slotach wytwarzania ekwipunku (Bizuteria, Umiejetnosci, Zadania, Alchemia, Postac).
+  wlaczone: true
+  # Komenda wykonywana przez gracza po kliknieciu ikony (bez ukosnika). Puste = komunikat "wkrotce".
+  komendy:
+    postac: ""
+    bizuteria: ""
+    umiejetnosci: ""
+    zadania: ""
+    alchemia: ""
