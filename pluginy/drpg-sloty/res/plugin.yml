@@ -1,0 +1,6 @@
+name: DRPG-Sloty
+version: 1.0.0
+main: pl.mcgramy.drpg.sloty.DrpgSloty
+api-version: '1.21'
+author: mcgramy.pl
+description: Blokada slotow 1-4 hotbara pod umiejetnosci
