@@ -90,6 +90,12 @@ drpg_bottom:
       y: -36
       scale: 0.5
       layer: 5
+    20:
+      name: drpg_rail
+      x: -84
+      y: -61
+      scale: 0.5
+      layer: 0
     15:
       name: drpg_cap_left
       x: -23

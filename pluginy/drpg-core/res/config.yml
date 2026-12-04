@@ -19,3 +19,6 @@ menu-ekwipunku:
     umiejetnosci: ""
     zadania: ""
     alchemia: ""
+nazwa-przedmiotu:
+  # Nazwa trzymanego przedmiotu nad HUD-em po zmianie slotu (napis z gry chowa sie pod panelem).
+  wlaczone: true
