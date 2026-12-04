@@ -1,0 +1,84 @@
+drpg_group_left_bg:
+  type: single
+  file: drpg/group_left_bg.png
+drpg_group_left_frame:
+  type: single
+  file: drpg/group_left_frame.png
+drpg_group_right_bg:
+  type: single
+  file: drpg/group_right_bg.png
+drpg_group_right_frame:
+  type: single
+  file: drpg/group_right_frame.png
+drpg_exp_bg:
+  type: single
+  file: drpg/exp_bg.png
+drpg_exp_frame:
+  type: single
+  file: drpg/exp_frame.png
+drpg_level_badge:
+  type: single
+  file: drpg/level_badge.png
+drpg_cap_left:
+  type: single
+  file: drpg/cap_left.png
+drpg_cap_right:
+  type: single
+  file: drpg/cap_right.png
+drpg_panel:
+  type: single
+  file: drpg/panel.png
+drpg_skillbar:
+  type: single
+  file: drpg/skillbar.png
+drpg_fill_hp:
+  type: listener
+  file: drpg/fill_hp.png
+  split: 39
+  split-type: left
+  setting:
+    listener:
+      class: health
+drpg_fill_armor:
+  type: listener
+  file: drpg/fill_armor.png
+  split: 20
+  split-type: left
+  setting:
+    listener:
+      class: armor
+drpg_fill_energy:
+  type: listener
+  file: drpg/fill_energy.png
+  split: 20
+  split-type: right
+  setting:
+    listener:
+      class: food
+drpg_fill_mana:
+  type: listener
+  file: drpg/fill_mana.png
+  split: 39
+  split-type: right
+  setting:
+    listener:
+      class: air
+drpg_fill_exp:
+  type: listener
+  file: drpg/fill_exp.png
+  split: 45
+  split-type: left
+  setting:
+    listener:
+      class: exp
+drpg_warn:
+  type: sequence
+  files:
+    - drpg/warn/warn_0.png:2
+    - drpg/warn/warn_1.png:2
+    - drpg/warn/warn_2.png:2
+    - drpg/warn/warn_3.png:2
+    - drpg/warn/warn_4.png:2
+    - drpg/warn/warn_5.png:2
+    - drpg/warn/warn_6.png:2
+    - drpg/warn/warn_7.png:2

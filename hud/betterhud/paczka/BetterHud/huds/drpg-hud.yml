@@ -1,0 +1,18 @@
+drpg_hud:
+  layouts:
+    1:
+      name: drpg_bottom
+      gui:
+        x: 50
+        y: 100
+      pixel:
+        x: 0
+        y: 0
+    2:
+      name: drpg_panel
+      gui:
+        x: 0
+        y: 0
+      pixel:
+        x: 4
+        y: 4
