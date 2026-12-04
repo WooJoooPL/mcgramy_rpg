@@ -1,2 +1,6 @@
-# Czy gracze w trybie kreatywnym maja wolne sloty 1-4 (wygodne przy budowaniu).
-pomijaj-creative: true
+# DRPG-Core
+sloty:
+  # Blokada slotow 1-4 hotbara (naleza do umiejetnosci).
+  wlaczone: true
+  # Czy gracze w trybie kreatywnym maja wolne sloty 1-4 (wygodne przy budowaniu).
+  pomijaj-creative: true

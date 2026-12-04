@@ -1,4 +1,4 @@
-package pl.mcgramy.drpg.sloty;
+package pl.mcgramy.drpg.core.sloty;
 
 import java.util.HashMap;
 import org.bukkit.GameMode;
@@ -27,30 +27,38 @@ import org.bukkit.plugin.java.JavaPlugin;
  * W slotach leży niewidoczny znacznik, którego nie da się ruszyć,
  * a wybranie slotu 1-4 jest cofane (gracz zostaje na broni).
  */
-public final class DrpgSloty extends JavaPlugin implements Listener {
+public final class Sloty implements Listener {
 
     private static final int ZABLOKOWANE = 4; // sloty 0..3
     private static final int SLOT_BRONI = 4;  // klawisz 5
 
-    private NamespacedKey klucz;
-    private NamespacedKey model;
-    private boolean pomijajCreative;
+    private final JavaPlugin plugin;
+    private final NamespacedKey klucz;
+    private final NamespacedKey staryKlucz; // znaczniki z czasów osobnego pluginu DRPG-Sloty
+    private final NamespacedKey model;
+    private final boolean pomijajCreative;
 
-    @Override
-    public void onEnable() {
-        saveDefaultConfig();
-        pomijajCreative = getConfig().getBoolean("pomijaj-creative", true);
-        klucz = new NamespacedKey(this, "znacznik");
+    public Sloty(JavaPlugin plugin) {
+        this.plugin = plugin;
+        pomijajCreative = plugin.getConfig().getBoolean("sloty.pomijaj-creative", true);
+        klucz = new NamespacedKey(plugin, "znacznik");
+        staryKlucz = new NamespacedKey("drpg-sloty", "znacznik");
         model = new NamespacedKey("drpg", "pusty");
-        getServer().getPluginManager().registerEvents(this, this);
-        getServer().getScheduler().runTaskTimer(this, this::wszyscy, 20L, 100L);
     }
 
-    @Override
-    public void onDisable() {
-        for (Player p : getServer().getOnlinePlayers()) {
+    public void wlacz() {
+        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.getServer().getScheduler().runTaskTimer(plugin, this::wszyscy, 20L, 100L);
+    }
+
+    public void wylacz() {
+        for (Player p : plugin.getServer().getOnlinePlayers()) {
             zdejmij(p);
         }
+    }
+
+    private org.bukkit.Server getServer() {
+        return plugin.getServer();
     }
 
     private void wszyscy() {
@@ -67,7 +75,8 @@ public final class DrpgSloty extends JavaPlugin implements Listener {
         if (s == null || !s.hasItemMeta()) {
             return false;
         }
-        return s.getItemMeta().getPersistentDataContainer().has(klucz, PersistentDataType.BYTE);
+        var pdc = s.getItemMeta().getPersistentDataContainer();
+        return pdc.has(klucz, PersistentDataType.BYTE) || pdc.has(staryKlucz, PersistentDataType.BYTE);
     }
 
     private ItemStack nowyZnacznik() {
@@ -114,7 +123,7 @@ public final class DrpgSloty extends JavaPlugin implements Listener {
     }
 
     private void zaChwile(Player p) {
-        getServer().getScheduler().runTask(this, () -> odswiez(p, p.getGameMode()));
+        getServer().getScheduler().runTask(plugin, () -> odswiez(p, p.getGameMode()));
     }
 
     @EventHandler
@@ -131,7 +140,7 @@ public final class DrpgSloty extends JavaPlugin implements Listener {
     public void tryb(PlayerGameModeChangeEvent e) {
         Player p = e.getPlayer();
         GameMode nowy = e.getNewGameMode();
-        getServer().getScheduler().runTask(this, () -> odswiez(p, nowy));
+        getServer().getScheduler().runTask(plugin, () -> odswiez(p, nowy));
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
