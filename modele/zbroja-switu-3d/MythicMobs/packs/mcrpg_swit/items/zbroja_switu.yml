@@ -1,0 +1,330 @@
+# Zbroja Świtu (McRPG), 16 przedmiotów: 4 klasy x hełm/kaptur, napierśnik, nogawice, buty.
+# TEST na serwerze testowym. Plik idzie do tej samej paczki co miecz: MythicMobs/packs/mcrpg_swit/items/
+# Wygląd (bez wtyczek do zbroi 3D):
+#   - napierśnik, nogawice, buty: warstwy na postaci z assets/mcrpg/equipment/swit_<klasa>.json
+#     (Equippable.Model = asset_id), tekstury 128x64 w textures/entity/equipment/humanoid(_leggings)/
+#   - hełm/kaptur: Equippable bez Model, więc gra rysuje na głowie model 3D przedmiotu
+#     (items/swit_<klasa>_helm.json: na głowie model 3D, w ekwipunku i w dłoni ikona 2D)
+#   - ikony 64x64 w ekwipunku: Options.ItemModel = mcrpg:swit_<klasa>_<część>
+# Do sprawdzenia po /mm reload i pobraniu paczki:
+#   1) /data get entity @s SelectedItem: czy jest minecraft:item_model i minecraft:equippable z asset_id,
+#   2) hełm na głowie jako bryła 3D (jeśli widać płaską żelazną teksturę, to Equippable nie podmienił
+#      komponentu; wtedy zmień Id na PAPER albo dodaj Type: HAT),
+#   3) napierśnik/nogawice/buty na postaci w kolorach klasy.
+# Statystyki: bazowy materiał daje swoje punkty pancerza (żelazo 2/6/5/2, skóra 1/3/2/1), opisy chowa Hide.
+# Obrona w opisie to wartości z dokumentu „Zestaw Świtu” (Wojownik); inne klasy: TODO, gdy będą w dokumencie.
+# Docelowo statystyki z naszego systemu (Stats lub Attributes), wtedy ustawić je tu jawnie.
+# ZBROJA 3D (MythicArmors) dla klas: lowca, mag, skrytobojca, wojownik.
+#   - napierśnik, nogawice, buty: Equippable.Model = mythicarmor:mcrpg_swit_<klasa>_chest_piece / _legs_piece / _feet_piece
+#     (model plugins/MythicArmors/models/mcrpg_swit_<klasa>.bbmodel, materiał LEATHER_* jak w przewodniku MythicArmors),
+#   - hełm: bez zmian w działaniu (nasz model 3D przedmiotu na głowie, nigdy Model/asset_id w Equippable).
+# Pancerz skórzany daje mniej punktów (1/3/2/1) niż żelazny: wartości docelowe wejdą z naszego systemu statystyk.
+
+# ===== Wojownik =====
+mcrpg_swit_wojownik_helm:
+  Id: LEATHER_HELMET
+  Display: '<#D6D6D6><b>Hełm Świtu'
+  Lore:
+  - '<#8C8C8C>Hełm · Wojownik'
+  - ''
+  - '<#D6D6D6>Obrona <#FFC93C>8'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: HEAD
+    EquipSound: item.armor.equip_iron
+  Options:
+    ItemModel: mcrpg:swit_wojownik_helm
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_wojownik_napiersnik:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#D6D6D6><b>Napierśnik Świtu'
+  Lore:
+  - '<#8C8C8C>Napierśnik · Wojownik'
+  - ''
+  - '<#D6D6D6>Obrona <#FFC93C>14'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: CHEST
+    Model: mythicarmor:mcrpg_swit_wojownik_chest_piece
+    EquipSound: item.armor.equip_iron
+  Options:
+    ItemModel: mcrpg:swit_wojownik_napiersnik
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_wojownik_nogawice:
+  Id: LEATHER_LEGGINGS
+  Display: '<#D6D6D6><b>Nagolenice Świtu'
+  Lore:
+  - '<#8C8C8C>Nogawice · Wojownik'
+  - ''
+  - '<#D6D6D6>Obrona <#FFC93C>11'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: LEGS
+    Model: mythicarmor:mcrpg_swit_wojownik_legs_piece
+    EquipSound: item.armor.equip_iron
+  Options:
+    ItemModel: mcrpg:swit_wojownik_nogawice
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_wojownik_buty:
+  Id: LEATHER_BOOTS
+  Display: '<#D6D6D6><b>Buty Świtu'
+  Lore:
+  - '<#8C8C8C>Buty · Wojownik'
+  - ''
+  - '<#D6D6D6>Obrona <#FFC93C>6'
+  - '<#D6D6D6>Szybkość ruchu <#FFC93C>+3%'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: FEET
+    Model: mythicarmor:mcrpg_swit_wojownik_feet_piece
+    EquipSound: item.armor.equip_iron
+  Options:
+    ItemModel: mcrpg:swit_wojownik_buty
+  Hide:
+  - ATTRIBUTES
+
+# ===== Łowca =====
+mcrpg_swit_lowca_helm:
+  Id: LEATHER_HELMET
+  Display: '<#D6D6D6><b>Kaptur Łowcy Świtu'
+  Lore:
+  - '<#8C8C8C>Kaptur · Łowca'
+  - ''
+  # TODO: obrona dla klasy Łowca z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: HEAD
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_lowca_helm
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_lowca_napiersnik:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#D6D6D6><b>Kurta Łowcy Świtu'
+  Lore:
+  - '<#8C8C8C>Kurta · Łowca'
+  - ''
+  # TODO: obrona dla klasy Łowca z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: CHEST
+    Model: mythicarmor:mcrpg_swit_lowca_chest_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_lowca_napiersnik
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_lowca_nogawice:
+  Id: LEATHER_LEGGINGS
+  Display: '<#D6D6D6><b>Spodnie Łowcy Świtu'
+  Lore:
+  - '<#8C8C8C>Spodnie · Łowca'
+  - ''
+  # TODO: obrona dla klasy Łowca z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: LEGS
+    Model: mythicarmor:mcrpg_swit_lowca_legs_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_lowca_nogawice
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_lowca_buty:
+  Id: LEATHER_BOOTS
+  Display: '<#D6D6D6><b>Buty Łowcy Świtu'
+  Lore:
+  - '<#8C8C8C>Buty · Łowca'
+  - ''
+  # TODO: obrona dla klasy Łowca z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: FEET
+    Model: mythicarmor:mcrpg_swit_lowca_feet_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_lowca_buty
+  Hide:
+  - ATTRIBUTES
+
+# ===== Skrytobójca =====
+mcrpg_swit_skrytobojca_helm:
+  Id: LEATHER_HELMET
+  Display: '<#D6D6D6><b>Kaptur Cienia Świtu'
+  Lore:
+  - '<#8C8C8C>Kaptur · Skrytobójca'
+  - ''
+  # TODO: obrona dla klasy Skrytobójca z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: HEAD
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_skrytobojca_helm
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_skrytobojca_napiersnik:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#D6D6D6><b>Kaftan Cienia Świtu'
+  Lore:
+  - '<#8C8C8C>Kaftan · Skrytobójca'
+  - ''
+  # TODO: obrona dla klasy Skrytobójca z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: CHEST
+    Model: mythicarmor:mcrpg_swit_skrytobojca_chest_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_skrytobojca_napiersnik
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_skrytobojca_nogawice:
+  Id: LEATHER_LEGGINGS
+  Display: '<#D6D6D6><b>Spodnie Cienia Świtu'
+  Lore:
+  - '<#8C8C8C>Spodnie · Skrytobójca'
+  - ''
+  # TODO: obrona dla klasy Skrytobójca z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: LEGS
+    Model: mythicarmor:mcrpg_swit_skrytobojca_legs_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_skrytobojca_nogawice
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_skrytobojca_buty:
+  Id: LEATHER_BOOTS
+  Display: '<#D6D6D6><b>Buty Cienia Świtu'
+  Lore:
+  - '<#8C8C8C>Buty · Skrytobójca'
+  - ''
+  # TODO: obrona dla klasy Skrytobójca z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: FEET
+    Model: mythicarmor:mcrpg_swit_skrytobojca_feet_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_skrytobojca_buty
+  Hide:
+  - ATTRIBUTES
+
+# ===== Mag =====
+mcrpg_swit_mag_helm:
+  Id: LEATHER_HELMET
+  Display: '<#D6D6D6><b>Kaptur Maga Świtu'
+  Lore:
+  - '<#8C8C8C>Kaptur · Mag'
+  - ''
+  # TODO: obrona dla klasy Mag z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: HEAD
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_mag_helm
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_mag_napiersnik:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#D6D6D6><b>Szata Maga Świtu'
+  Lore:
+  - '<#8C8C8C>Szata · Mag'
+  - ''
+  # TODO: obrona dla klasy Mag z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: CHEST
+    Model: mythicarmor:mcrpg_swit_mag_chest_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_mag_napiersnik
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_mag_nogawice:
+  Id: LEATHER_LEGGINGS
+  Display: '<#D6D6D6><b>Spodnie Maga Świtu'
+  Lore:
+  - '<#8C8C8C>Spodnie · Mag'
+  - ''
+  # TODO: obrona dla klasy Mag z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: LEGS
+    Model: mythicarmor:mcrpg_swit_mag_legs_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_mag_nogawice
+  Hide:
+  - ATTRIBUTES
+
+mcrpg_swit_mag_buty:
+  Id: LEATHER_BOOTS
+  Display: '<#D6D6D6><b>Buty Maga Świtu'
+  Lore:
+  - '<#8C8C8C>Buty · Mag'
+  - ''
+  # TODO: obrona dla klasy Mag z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: FEET
+    Model: mythicarmor:mcrpg_swit_mag_feet_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_mag_buty
+  Hide:
+  - ATTRIBUTES

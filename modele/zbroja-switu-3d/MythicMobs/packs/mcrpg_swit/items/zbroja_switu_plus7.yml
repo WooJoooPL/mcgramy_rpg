@@ -1,0 +1,96 @@
+# Napierśniki Świtu +7 (4 klasy). Dodatek do zbroja_switu.yml, TEST na serwerze testowym.
+# Model MythicArmors mcrpg_swit_<klasa>_plus7: ta sama bryła, słońce rozjaśnione, a tekstura _e świeci
+#   (słońce, promienie, kamienie i rubiny; w nocy widać z daleka). Używana tylko część chest_piece.
+# Partikle: SWIT7_ZBROJA_<KLASA> z skills/ulepszenie_swit.yml co 20 ticków, gdy napierśnik jest założony.
+
+mcrpg_swit_wojownik_napiersnik_plus7:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#D6D6D6><b>Napierśnik Świtu +7'
+  Lore:
+  - '<#8C8C8C>Napierśnik · Wojownik'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: CHEST
+    Model: mythicarmor:mcrpg_swit_wojownik_plus7_chest_piece
+    EquipSound: item.armor.equip_iron
+  Options:
+    ItemModel: mcrpg:swit_wojownik_napiersnik_plus7
+  Hide:
+  - ATTRIBUTES
+  Skills:
+  - skill{s=SWIT7_ZBROJA_WOJOWNIK} @self ~onTimer:20
+
+mcrpg_swit_lowca_napiersnik_plus7:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#D6D6D6><b>Kurta Łowcy Świtu +7'
+  Lore:
+  - '<#8C8C8C>Kurta · Łowca'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: CHEST
+    Model: mythicarmor:mcrpg_swit_lowca_plus7_chest_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_lowca_napiersnik_plus7
+  Hide:
+  - ATTRIBUTES
+  Skills:
+  - skill{s=SWIT7_ZBROJA_LOWCA} @self ~onTimer:20
+
+mcrpg_swit_skrytobojca_napiersnik_plus7:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#D6D6D6><b>Kaftan Skrytobójcy Świtu +7'
+  Lore:
+  - '<#8C8C8C>Kaftan · Skrytobójca'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: CHEST
+    Model: mythicarmor:mcrpg_swit_skrytobojca_plus7_chest_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_skrytobojca_napiersnik_plus7
+  Hide:
+  - ATTRIBUTES
+  Skills:
+  - skill{s=SWIT7_ZBROJA_SKRYTOBOJCA} @self ~onTimer:20
+
+mcrpg_swit_mag_napiersnik_plus7:
+  Id: LEATHER_CHESTPLATE
+  Display: '<#D6D6D6><b>Szata Maga Świtu +7'
+  Lore:
+  - '<#8C8C8C>Szata · Mag'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Equippable:
+    Slot: CHEST
+    Model: mythicarmor:mcrpg_swit_mag_plus7_chest_piece
+    EquipSound: item.armor.equip_leather
+  Options:
+    ItemModel: mcrpg:swit_mag_napiersnik_plus7
+  Hide:
+  - ATTRIBUTES
+  Skills:
+  - skill{s=SWIT7_ZBROJA_MAG} @self ~onTimer:20

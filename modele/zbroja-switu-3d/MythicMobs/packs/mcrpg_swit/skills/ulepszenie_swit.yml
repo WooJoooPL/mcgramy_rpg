@@ -1,0 +1,83 @@
+# Ulepszenie +7 serii Świtu: partikle i dźwięki. Wspólny plik dla broni i napierśników.
+# Partikle tylko kosmetyczne, bez obrażeń. Do sprawdzenia w grze: strona dłoni (so), wysokość (y), gęstość.
+# Pętle co 10 ticków (broń w dłoni) i 20 ticków (napierśnik): niska liczba cząstek, żeby nie męczyć klientów.
+
+# ===== Wojownik =====
+SWIT7_BRON_WOJOWNIK:
+  Skills:
+  - effect:particles{p=dust;color=#FFC45C;size=0.7;a=2;hs=0.12;vs=0.25;y=1.0;so=0.35;fo=0.45;speed=0} @self
+  - effect:particles{p=dust;color=#FFD98C;size=0.5;a=1;hs=0.2;vs=0.35;y=1.2;so=0.35;fo=0.45;speed=0} @self
+SWIT7_TRAF_WOJOWNIK:
+  Cooldown: 0.3
+  Skills:
+  - effect:particles{p=dust;color=#FFC45C;size=1.0;a=10;hs=0.35;vs=0.45;y=1;speed=0} @target
+  - effect:particles{p=end_rod;a=4;hs=0.25;vs=0.35;y=1;speed=0.05} @target
+  - sound{s=block.amethyst_block.chime;v=0.5;p=1.6} @self
+SWIT7_STRZAL_WOJOWNIK:
+  Skills:
+  - effect:particles{p=dust;color=#FFC45C;size=0.9;a=8;hs=0.3;vs=0.3;y=1.4;fo=0.6;speed=0} @self
+  - sound{s=block.amethyst_block.chime;v=0.4;p=1.8} @self
+SWIT7_ZBROJA_WOJOWNIK:
+  Skills:
+  - effect:particles{p=dust;color=#FFC45C;size=0.6;a=3;hs=0.35;vs=0.55;y=1.1;speed=0} @self
+  - effect:particles{p=end_rod;a=1;hs=0.3;vs=0.5;y=1.3;speed=0.01} @self
+
+# ===== Łowca =====
+SWIT7_BRON_LOWCA:
+  Skills:
+  - effect:particles{p=dust;color=#FFD98C;size=0.7;a=2;hs=0.12;vs=0.25;y=1.0;so=0.35;fo=0.45;speed=0} @self
+  - effect:particles{p=dust;color=#E38AA3;size=0.5;a=1;hs=0.2;vs=0.35;y=1.2;so=0.35;fo=0.45;speed=0} @self
+SWIT7_TRAF_LOWCA:
+  Cooldown: 0.3
+  Skills:
+  - effect:particles{p=dust;color=#FFD98C;size=1.0;a=10;hs=0.35;vs=0.45;y=1;speed=0} @target
+  - effect:particles{p=end_rod;a=4;hs=0.25;vs=0.35;y=1;speed=0.05} @target
+  - sound{s=block.amethyst_block.chime;v=0.5;p=1.6} @self
+SWIT7_STRZAL_LOWCA:
+  Skills:
+  - effect:particles{p=dust;color=#FFD98C;size=0.9;a=8;hs=0.3;vs=0.3;y=1.4;fo=0.6;speed=0} @self
+  - sound{s=block.amethyst_block.chime;v=0.4;p=1.8} @self
+SWIT7_ZBROJA_LOWCA:
+  Skills:
+  - effect:particles{p=dust;color=#FFD98C;size=0.6;a=3;hs=0.35;vs=0.55;y=1.1;speed=0} @self
+  - effect:particles{p=end_rod;a=1;hs=0.3;vs=0.5;y=1.3;speed=0.01} @self
+
+# ===== Skrytobójca =====
+SWIT7_BRON_SKRYTOBOJCA:
+  Skills:
+  - effect:particles{p=dust;color=#B06AD0;size=0.7;a=2;hs=0.12;vs=0.25;y=1.0;so=0.35;fo=0.45;speed=0} @self
+  - effect:particles{p=dust;color=#FFB455;size=0.5;a=1;hs=0.2;vs=0.35;y=1.2;so=0.35;fo=0.45;speed=0} @self
+SWIT7_TRAF_SKRYTOBOJCA:
+  Cooldown: 0.3
+  Skills:
+  - effect:particles{p=dust;color=#B06AD0;size=1.0;a=10;hs=0.35;vs=0.45;y=1;speed=0} @target
+  - effect:particles{p=witch;a=4;hs=0.25;vs=0.35;y=1;speed=0.05} @target
+  - sound{s=block.amethyst_block.chime;v=0.5;p=1.6} @self
+SWIT7_STRZAL_SKRYTOBOJCA:
+  Skills:
+  - effect:particles{p=dust;color=#B06AD0;size=0.9;a=8;hs=0.3;vs=0.3;y=1.4;fo=0.6;speed=0} @self
+  - sound{s=block.amethyst_block.chime;v=0.4;p=1.8} @self
+SWIT7_ZBROJA_SKRYTOBOJCA:
+  Skills:
+  - effect:particles{p=dust;color=#B06AD0;size=0.6;a=3;hs=0.35;vs=0.55;y=1.1;speed=0} @self
+  - effect:particles{p=witch;a=1;hs=0.3;vs=0.5;y=1.3;speed=0.01} @self
+
+# ===== Mag =====
+SWIT7_BRON_MAG:
+  Skills:
+  - effect:particles{p=dust;color=#FFF3D2;size=0.7;a=2;hs=0.12;vs=0.25;y=1.0;so=0.35;fo=0.45;speed=0} @self
+  - effect:particles{p=dust;color=#FFB455;size=0.5;a=1;hs=0.2;vs=0.35;y=1.2;so=0.35;fo=0.45;speed=0} @self
+SWIT7_TRAF_MAG:
+  Cooldown: 0.3
+  Skills:
+  - effect:particles{p=dust;color=#FFF3D2;size=1.0;a=10;hs=0.35;vs=0.45;y=1;speed=0} @target
+  - effect:particles{p=enchant;a=4;hs=0.25;vs=0.35;y=1;speed=0.05} @target
+  - sound{s=block.amethyst_block.chime;v=0.5;p=1.6} @self
+SWIT7_STRZAL_MAG:
+  Skills:
+  - effect:particles{p=dust;color=#FFF3D2;size=0.9;a=8;hs=0.3;vs=0.3;y=1.4;fo=0.6;speed=0} @self
+  - sound{s=block.amethyst_block.chime;v=0.4;p=1.8} @self
+SWIT7_ZBROJA_MAG:
+  Skills:
+  - effect:particles{p=dust;color=#FFF3D2;size=0.6;a=3;hs=0.35;vs=0.55;y=1.1;speed=0} @self
+  - effect:particles{p=enchant;a=1;hs=0.3;vs=0.5;y=1.3;speed=0.01} @self
