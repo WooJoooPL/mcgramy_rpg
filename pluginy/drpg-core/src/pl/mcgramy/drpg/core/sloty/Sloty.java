@@ -37,10 +37,12 @@ public final class Sloty implements Listener {
     private final NamespacedKey staryKlucz; // znaczniki z czasów osobnego pluginu DRPG-Sloty
     private final NamespacedKey model;
     private final boolean pomijajCreative;
+    private final boolean zawijanie;
 
     public Sloty(JavaPlugin plugin) {
         this.plugin = plugin;
         pomijajCreative = plugin.getConfig().getBoolean("sloty.pomijaj-creative", true);
+        zawijanie = plugin.getConfig().getBoolean("sloty.zawijanie-kolkiem", true);
         klucz = new NamespacedKey(plugin, "znacznik");
         staryKlucz = new NamespacedKey("drpg-sloty", "znacznik");
         model = new NamespacedKey("drpg", "pusty");
@@ -156,8 +158,13 @@ public final class Sloty implements Listener {
         if (e.getNewSlot() < ZABLOKOWANE) {
             // miejsce na przyszłe użycie umiejętności pod klawiszem (nowy slot + 1)
             e.setCancelled(true);
+            Player p = e.getPlayer();
             if (e.getPreviousSlot() < ZABLOKOWANE) {
-                zaChwile(e.getPlayer());
+                zaChwile(p);
+            } else if (zawijanie && e.getPreviousSlot() == 8 && e.getNewSlot() == 0) {
+                // kółko myszy w przód z ostatniego slotu: wracamy na pierwszy wolny (broń).
+                // W drugą stronę (5 -> 4) nie zawijamy, bo to samo wysyła klawisz 4 (umiejętność).
+                getServer().getScheduler().runTask(plugin, () -> p.getInventory().setHeldItemSlot(SLOT_BRONI));
             }
         }
     }

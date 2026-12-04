@@ -4,3 +4,5 @@ sloty:
   wlaczone: true
   # Czy gracze w trybie kreatywnym maja wolne sloty 1-4 (wygodne przy budowaniu).
   pomijaj-creative: true
+  # Kolko myszy w przod ze slotu 9 przeskakuje na slot 5.
+  zawijanie-kolkiem: true
