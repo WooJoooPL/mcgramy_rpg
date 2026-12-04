@@ -1,4 +1,5 @@
 drpg_bottom:
+  offset: left
   images:
     1:
       name: drpg_warn
@@ -123,6 +124,7 @@ drpg_bottom:
       outline: true
       layer: 6
 drpg_panel:
+  offset: left
   images:
     1:
       name: drpg_panel

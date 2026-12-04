@@ -6,7 +6,7 @@ drpg_hud:
         x: 50
         y: 100
       pixel:
-        x: 0
+        x: 1
         y: 0
     2:
       name: drpg_panel
@@ -14,5 +14,5 @@ drpg_hud:
         x: 0
         y: 0
       pixel:
-        x: 4
+        x: 5
         y: 4
