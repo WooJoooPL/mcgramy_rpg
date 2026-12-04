@@ -38,10 +38,12 @@ public final class Sloty implements Listener {
     private final NamespacedKey model;
     private final boolean pomijajCreative;
     private final boolean zawijanie;
+    private final boolean zawijanieWTyl;
 
     public Sloty(JavaPlugin plugin) {
         this.plugin = plugin;
         pomijajCreative = plugin.getConfig().getBoolean("sloty.pomijaj-creative", true);
+        zawijanieWTyl = plugin.getConfig().getBoolean("sloty.zawijanie-kolkiem-w-tyl", true);
         zawijanie = plugin.getConfig().getBoolean("sloty.zawijanie-kolkiem", true);
         klucz = new NamespacedKey(plugin, "znacznik");
         staryKlucz = new NamespacedKey("drpg-sloty", "znacznik");
@@ -162,11 +164,18 @@ public final class Sloty implements Listener {
             if (e.getPreviousSlot() < ZABLOKOWANE) {
                 zaChwile(p);
             } else if (zawijanie && e.getPreviousSlot() == 8 && e.getNewSlot() == 0) {
-                // kółko myszy w przód z ostatniego slotu: wracamy na pierwszy wolny (broń).
-                // W drugą stronę (5 -> 4) nie zawijamy, bo to samo wysyła klawisz 4 (umiejętność).
-                getServer().getScheduler().runTask(plugin, () -> p.getInventory().setHeldItemSlot(SLOT_BRONI));
+                // kółko myszy w przód z ostatniego slotu: wracamy na pierwszy wolny (broń)
+                przestaw(p, SLOT_BRONI);
+            } else if (zawijanieWTyl && e.getPreviousSlot() == SLOT_BRONI && e.getNewSlot() == ZABLOKOWANE - 1) {
+                // kółko w tył ze slotu broni: ostatni slot. Uwaga: to samo wysyła klawisz 4,
+                // więc przy umiejętnościach pod klawiszami trzeba będzie to wyłączyć w configu.
+                przestaw(p, 8);
             }
         }
+    }
+
+    private void przestaw(Player p, int slot) {
+        getServer().getScheduler().runTask(plugin, () -> p.getInventory().setHeldItemSlot(slot));
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
