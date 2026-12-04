@@ -347,7 +347,7 @@ mcrpg_gwiazdka_switu_plus7:
   - skill{s=SWIT7_TRAF_SKRYTOBOJCA} @target ~onAttack
 
 mcrpg_kostur_switu:
-  Id: STICK
+  Id: CROSSBOW
   Display: '<#D6D6D6><b>Kostur Świtu'
   Lore:
   - '<#8C8C8C>Kostur'
@@ -360,7 +360,7 @@ mcrpg_kostur_switu:
     ItemModel: mcrpg:kostur_switu
 
 mcrpg_kostur_switu_plus7:
-  Id: STICK
+  Id: CROSSBOW
   Display: '<#D6D6D6><b>Kostur Świtu +7'
   Lore:
   - '<#8C8C8C>Kostur'
@@ -378,7 +378,7 @@ mcrpg_kostur_switu_plus7:
   - skill{s=SWIT7_TRAF_MAG} @target ~onAttack
 
 mcrpg_rozdzka_switu:
-  Id: STICK
+  Id: BOW
   Display: '<#D6D6D6><b>Różdżka Świtu'
   Lore:
   - '<#8C8C8C>Różdżka'
@@ -391,7 +391,7 @@ mcrpg_rozdzka_switu:
     ItemModel: mcrpg:rozdzka_switu
 
 mcrpg_rozdzka_switu_plus7:
-  Id: STICK
+  Id: BOW
   Display: '<#D6D6D6><b>Różdżka Świtu +7'
   Lore:
   - '<#8C8C8C>Różdżka'
