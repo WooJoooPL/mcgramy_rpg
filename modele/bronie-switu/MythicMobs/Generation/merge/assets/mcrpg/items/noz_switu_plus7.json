@@ -1,0 +1,19 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": "gui",
+    "model": {
+     "type": "minecraft:model",
+     "model": "mcrpg:item/noz_switu_plus7_ikona"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "mcrpg:item/noz_switu_plus7"
+  }
+ }
+}

@@ -1,0 +1,440 @@
+# Bronie Świtu (McRPG): 14 broni w wersji +0..+6 i +7. TEST na serwerze testowym.
+# Wygląd: item_model mcrpg:<nazwa> (ikona 2D w ekwipunku, model 3D w dłoni), pliki w Generation/merge/assets/mcrpg/.
+# Ulepszenie: kowal podmienia przedmiot na wersję _plus7 od poziomu +7 (świecenie, iskry, partikle, dźwięk trafienia).
+# Partikle z pliku skills/ulepszenie_swit.yml. Do sprawdzenia: czy ~onTimer działa z bronią w dłoni,
+#   ~onShoot dla łuku i kuszy, ~onBlock dla tarczy (jeśli nie ma: zostaje pętla w dłoni).
+# Uwaga: łuk i kusza mają jeden model na wszystkie stany naciągu (do dopracowania), gwiazdka na razie bez rzutu.
+
+mcrpg_wielki_miecz_switu:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Wielki Miecz Świtu'
+  Lore:
+  - '<#8C8C8C>Miecz dwuręczny'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:wielki_miecz_switu
+
+mcrpg_wielki_miecz_switu_plus7:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Wielki Miecz Świtu +7'
+  Lore:
+  - '<#8C8C8C>Miecz dwuręczny'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:wielki_miecz_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
+
+mcrpg_topor_switu:
+  Id: IRON_AXE
+  Display: '<#D6D6D6><b>Topór Świtu'
+  Lore:
+  - '<#8C8C8C>Topór'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:topor_switu
+
+mcrpg_topor_switu_plus7:
+  Id: IRON_AXE
+  Display: '<#D6D6D6><b>Topór Świtu +7'
+  Lore:
+  - '<#8C8C8C>Topór'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:topor_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
+
+mcrpg_bulawa_switu:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Buława Świtu'
+  Lore:
+  - '<#8C8C8C>Buława'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:bulawa_switu
+
+mcrpg_bulawa_switu_plus7:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Buława Świtu +7'
+  Lore:
+  - '<#8C8C8C>Buława'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:bulawa_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
+
+mcrpg_wlocznia_switu:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Włócznia Świtu'
+  Lore:
+  - '<#8C8C8C>Włócznia'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:wlocznia_switu
+
+mcrpg_wlocznia_switu_plus7:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Włócznia Świtu +7'
+  Lore:
+  - '<#8C8C8C>Włócznia'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:wlocznia_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
+
+mcrpg_tarcza_switu:
+  Id: SHIELD
+  Display: '<#D6D6D6><b>Tarcza Świtu'
+  Lore:
+  - '<#8C8C8C>Tarcza'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:tarcza_switu
+
+mcrpg_tarcza_switu_plus7:
+  Id: SHIELD
+  Display: '<#D6D6D6><b>Tarcza Świtu +7'
+  Lore:
+  - '<#8C8C8C>Tarcza'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:tarcza_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_WOJOWNIK} @self ~onBlock
+
+mcrpg_luk_switu:
+  Id: BOW
+  Display: '<#D6D6D6><b>Łuk Świtu'
+  Lore:
+  - '<#8C8C8C>Łuk'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:luk_switu
+
+mcrpg_luk_switu_plus7:
+  Id: BOW
+  Display: '<#D6D6D6><b>Łuk Świtu +7'
+  Lore:
+  - '<#8C8C8C>Łuk'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:luk_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_LOWCA} @self ~onTimer:10
+  - skill{s=SWIT7_STRZAL_LOWCA} @self ~onShoot
+
+mcrpg_kusza_switu:
+  Id: CROSSBOW
+  Display: '<#D6D6D6><b>Kusza Świtu'
+  Lore:
+  - '<#8C8C8C>Kusza'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:kusza_switu
+
+mcrpg_kusza_switu_plus7:
+  Id: CROSSBOW
+  Display: '<#D6D6D6><b>Kusza Świtu +7'
+  Lore:
+  - '<#8C8C8C>Kusza'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:kusza_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_LOWCA} @self ~onTimer:10
+  - skill{s=SWIT7_STRZAL_LOWCA} @self ~onShoot
+
+mcrpg_noz_switu:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Nóż Myśliwski Świtu'
+  Lore:
+  - '<#8C8C8C>Nóż'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:noz_switu
+
+mcrpg_noz_switu_plus7:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Nóż Myśliwski Świtu +7'
+  Lore:
+  - '<#8C8C8C>Nóż'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Łowca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:noz_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_LOWCA} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_LOWCA} @target ~onAttack
+
+mcrpg_sztylety_switu:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Sztylety Świtu'
+  Lore:
+  - '<#8C8C8C>Para sztyletów'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:sztylety_switu
+
+mcrpg_sztylety_switu_plus7:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Sztylety Świtu +7'
+  Lore:
+  - '<#8C8C8C>Para sztyletów'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:sztylety_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_SKRYTOBOJCA} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_SKRYTOBOJCA} @target ~onAttack
+
+mcrpg_ostrze_switu:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Ostrze Świtu'
+  Lore:
+  - '<#8C8C8C>Zakrzywione ostrze'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:ostrze_switu
+
+mcrpg_ostrze_switu_plus7:
+  Id: IRON_SWORD
+  Display: '<#D6D6D6><b>Ostrze Świtu +7'
+  Lore:
+  - '<#8C8C8C>Zakrzywione ostrze'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:ostrze_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_SKRYTOBOJCA} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_SKRYTOBOJCA} @target ~onAttack
+
+mcrpg_gwiazdka_switu:
+  Id: IRON_NUGGET
+  Display: '<#D6D6D6><b>Gwiazdka Świtu'
+  Lore:
+  - '<#8C8C8C>Broń miotana'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:gwiazdka_switu
+
+mcrpg_gwiazdka_switu_plus7:
+  Id: IRON_NUGGET
+  Display: '<#D6D6D6><b>Gwiazdka Świtu +7'
+  Lore:
+  - '<#8C8C8C>Broń miotana'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:gwiazdka_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_SKRYTOBOJCA} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_SKRYTOBOJCA} @target ~onAttack
+
+mcrpg_kostur_switu:
+  Id: STICK
+  Display: '<#D6D6D6><b>Kostur Świtu'
+  Lore:
+  - '<#8C8C8C>Kostur'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:kostur_switu
+
+mcrpg_kostur_switu_plus7:
+  Id: STICK
+  Display: '<#D6D6D6><b>Kostur Świtu +7'
+  Lore:
+  - '<#8C8C8C>Kostur'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:kostur_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_MAG} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_MAG} @target ~onAttack
+
+mcrpg_rozdzka_switu:
+  Id: STICK
+  Display: '<#D6D6D6><b>Różdżka Świtu'
+  Lore:
+  - '<#8C8C8C>Różdżka'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:rozdzka_switu
+
+mcrpg_rozdzka_switu_plus7:
+  Id: STICK
+  Display: '<#D6D6D6><b>Różdżka Świtu +7'
+  Lore:
+  - '<#8C8C8C>Różdżka'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:rozdzka_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_MAG} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_MAG} @target ~onAttack
+
+mcrpg_ksiega_switu:
+  Id: BOOK
+  Display: '<#D6D6D6><b>Księga Zaklęć Świtu'
+  Lore:
+  - '<#8C8C8C>Księga zaklęć'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:ksiega_switu
+
+mcrpg_ksiega_switu_plus7:
+  Id: BOOK
+  Display: '<#D6D6D6><b>Księga Zaklęć Świtu +7'
+  Lore:
+  - '<#8C8C8C>Księga zaklęć'
+  - ''
+  # TODO: statystyki z dokumentu „Zestaw Świtu”
+  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+  - ''
+  - '<#FFD98A>Seria Świtu'
+  - '<#8C8C8C>Wymagany poziom 5 · Mag'
+  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+  Components:
+    item_model: mcrpg:ksiega_switu_plus7
+  Skills:
+  - skill{s=SWIT7_BRON_MAG} @self ~onTimer:10
+  - skill{s=SWIT7_TRAF_MAG} @target ~onAttack

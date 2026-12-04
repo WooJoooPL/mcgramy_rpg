@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "mcrpg:item/ikona/rozdzka_switu_plus7"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "mcrpg:item/ikona/kusza_switu_plus7"
+ }
+}
