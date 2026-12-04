@@ -15,8 +15,7 @@ mcrpg_wielki_miecz_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:wielki_miecz_switu
+  ItemModel: mcrpg:wielki_miecz_switu
 
 mcrpg_wielki_miecz_switu_plus7:
   Id: IRON_SWORD
@@ -30,8 +29,7 @@ mcrpg_wielki_miecz_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:wielki_miecz_switu_plus7
+  ItemModel: mcrpg:wielki_miecz_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
@@ -46,8 +44,7 @@ mcrpg_topor_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:topor_switu
+  ItemModel: mcrpg:topor_switu
 
 mcrpg_topor_switu_plus7:
   Id: IRON_AXE
@@ -61,8 +58,7 @@ mcrpg_topor_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:topor_switu_plus7
+  ItemModel: mcrpg:topor_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
@@ -77,8 +73,7 @@ mcrpg_bulawa_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:bulawa_switu
+  ItemModel: mcrpg:bulawa_switu
 
 mcrpg_bulawa_switu_plus7:
   Id: IRON_SWORD
@@ -92,8 +87,7 @@ mcrpg_bulawa_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:bulawa_switu_plus7
+  ItemModel: mcrpg:bulawa_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
@@ -108,8 +102,7 @@ mcrpg_wlocznia_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:wlocznia_switu
+  ItemModel: mcrpg:wlocznia_switu
 
 mcrpg_wlocznia_switu_plus7:
   Id: IRON_SWORD
@@ -123,8 +116,7 @@ mcrpg_wlocznia_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:wlocznia_switu_plus7
+  ItemModel: mcrpg:wlocznia_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
@@ -139,8 +131,7 @@ mcrpg_tarcza_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:tarcza_switu
+  ItemModel: mcrpg:tarcza_switu
 
 mcrpg_tarcza_switu_plus7:
   Id: SHIELD
@@ -154,8 +145,7 @@ mcrpg_tarcza_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:tarcza_switu_plus7
+  ItemModel: mcrpg:tarcza_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_WOJOWNIK} @self ~onBlock
@@ -170,8 +160,7 @@ mcrpg_luk_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Łowca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:luk_switu
+  ItemModel: mcrpg:luk_switu
 
 mcrpg_luk_switu_plus7:
   Id: BOW
@@ -185,8 +174,7 @@ mcrpg_luk_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Łowca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:luk_switu_plus7
+  ItemModel: mcrpg:luk_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_LOWCA} @self ~onTimer:10
   - skill{s=SWIT7_STRZAL_LOWCA} @self ~onShoot
@@ -201,8 +189,7 @@ mcrpg_kusza_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Łowca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:kusza_switu
+  ItemModel: mcrpg:kusza_switu
 
 mcrpg_kusza_switu_plus7:
   Id: CROSSBOW
@@ -216,8 +203,7 @@ mcrpg_kusza_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Łowca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:kusza_switu_plus7
+  ItemModel: mcrpg:kusza_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_LOWCA} @self ~onTimer:10
   - skill{s=SWIT7_STRZAL_LOWCA} @self ~onShoot
@@ -232,8 +218,7 @@ mcrpg_noz_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Łowca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:noz_switu
+  ItemModel: mcrpg:noz_switu
 
 mcrpg_noz_switu_plus7:
   Id: IRON_SWORD
@@ -247,8 +232,7 @@ mcrpg_noz_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Łowca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:noz_switu_plus7
+  ItemModel: mcrpg:noz_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_LOWCA} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_LOWCA} @target ~onAttack
@@ -263,8 +247,7 @@ mcrpg_sztylety_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:sztylety_switu
+  ItemModel: mcrpg:sztylety_switu
 
 mcrpg_sztylety_switu_plus7:
   Id: IRON_SWORD
@@ -278,8 +261,7 @@ mcrpg_sztylety_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:sztylety_switu_plus7
+  ItemModel: mcrpg:sztylety_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_SKRYTOBOJCA} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_SKRYTOBOJCA} @target ~onAttack
@@ -294,8 +276,7 @@ mcrpg_ostrze_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:ostrze_switu
+  ItemModel: mcrpg:ostrze_switu
 
 mcrpg_ostrze_switu_plus7:
   Id: IRON_SWORD
@@ -309,8 +290,7 @@ mcrpg_ostrze_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:ostrze_switu_plus7
+  ItemModel: mcrpg:ostrze_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_SKRYTOBOJCA} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_SKRYTOBOJCA} @target ~onAttack
@@ -325,8 +305,7 @@ mcrpg_gwiazdka_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:gwiazdka_switu
+  ItemModel: mcrpg:gwiazdka_switu
 
 mcrpg_gwiazdka_switu_plus7:
   Id: IRON_NUGGET
@@ -340,8 +319,7 @@ mcrpg_gwiazdka_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Skrytobójca'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:gwiazdka_switu_plus7
+  ItemModel: mcrpg:gwiazdka_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_SKRYTOBOJCA} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_SKRYTOBOJCA} @target ~onAttack
@@ -356,8 +334,7 @@ mcrpg_kostur_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Mag'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:kostur_switu
+  ItemModel: mcrpg:kostur_switu
 
 mcrpg_kostur_switu_plus7:
   Id: STICK
@@ -371,8 +348,7 @@ mcrpg_kostur_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Mag'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:kostur_switu_plus7
+  ItemModel: mcrpg:kostur_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_MAG} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_MAG} @target ~onAttack
@@ -387,8 +363,7 @@ mcrpg_rozdzka_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Mag'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:rozdzka_switu
+  ItemModel: mcrpg:rozdzka_switu
 
 mcrpg_rozdzka_switu_plus7:
   Id: STICK
@@ -402,8 +377,7 @@ mcrpg_rozdzka_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Mag'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:rozdzka_switu_plus7
+  ItemModel: mcrpg:rozdzka_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_MAG} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_MAG} @target ~onAttack
@@ -418,8 +392,7 @@ mcrpg_ksiega_switu:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Mag'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:ksiega_switu
+  ItemModel: mcrpg:ksiega_switu
 
 mcrpg_ksiega_switu_plus7:
   Id: BOOK
@@ -433,8 +406,7 @@ mcrpg_ksiega_switu_plus7:
   - '<#FFD98A>Seria Świtu'
   - '<#8C8C8C>Wymagany poziom 5 · Mag'
   - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Components:
-    item_model: mcrpg:ksiega_switu_plus7
+  ItemModel: mcrpg:ksiega_switu_plus7
   Skills:
   - skill{s=SWIT7_BRON_MAG} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_MAG} @target ~onAttack
