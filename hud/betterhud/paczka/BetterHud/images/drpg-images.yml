@@ -82,6 +82,9 @@ drpg_warn:
     - drpg/warn/warn_5.png:2
     - drpg/warn/warn_6.png:2
     - drpg/warn/warn_7.png:2
-drpg_rail:
+drpg_rail_l:
   type: single
-  file: drpg/rail.png
+  file: drpg/rail_l.png
+drpg_rail_r:
+  type: single
+  file: drpg/rail_r.png
