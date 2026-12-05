@@ -11,6 +11,9 @@ sloty:
   zawijanie-kolkiem-w-tyl: false
   # Slot drugiej reki zablokowany (tarcze wylaczone); zamiana rak klawiszem F nie dziala.
   blokuj-druga-reke: true
+  # Zaslepka drugiej reki jest niewidoczna strzala: rozdzka (luk) i kostur (kusza) dzialaja bez strzal.
+  # Uwaga: zwykly luk i kusza tez nie potrzebuja wtedy strzal.
+  ladunek-w-drugiej-rece: true
 menu-ekwipunku:
   # Ikony w slotach wytwarzania ekwipunku (Bizuteria, Umiejetnosci, Zadania, Alchemia, Postac).
   wlaczone: true

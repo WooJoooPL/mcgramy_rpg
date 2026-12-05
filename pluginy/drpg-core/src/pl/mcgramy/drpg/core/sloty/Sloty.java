@@ -41,6 +41,7 @@ public final class Sloty implements Listener {
     private final boolean zawijanie;
     private final boolean zawijanieWTyl;
     private final boolean drugaReka;
+    private final boolean ladunek;
 
     public Sloty(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -48,6 +49,7 @@ public final class Sloty implements Listener {
         zawijanieWTyl = plugin.getConfig().getBoolean("sloty.zawijanie-kolkiem-w-tyl", true);
         zawijanie = plugin.getConfig().getBoolean("sloty.zawijanie-kolkiem", true);
         drugaReka = plugin.getConfig().getBoolean("sloty.blokuj-druga-reke", true);
+        ladunek = plugin.getConfig().getBoolean("sloty.ladunek-w-drugiej-rece", true);
         klucz = new NamespacedKey(plugin, "znacznik");
         staryKlucz = new NamespacedKey("drpg-sloty", "znacznik");
         model = new NamespacedKey("drpg", "pusty");
@@ -87,7 +89,11 @@ public final class Sloty implements Listener {
     }
 
     private ItemStack nowyZnacznik() {
-        ItemStack s = new ItemStack(Material.PAPER);
+        return nowyZnacznik(Material.PAPER);
+    }
+
+    private ItemStack nowyZnacznik(Material material) {
+        ItemStack s = new ItemStack(material);
         ItemMeta m = s.getItemMeta();
         m.setItemModel(model);
         m.setHideTooltip(true);
@@ -103,10 +109,10 @@ public final class Sloty implements Listener {
         }
         PlayerInventory inv = p.getInventory();
         for (int i = 0; i < ZABLOKOWANE; i++) {
-            zablokuj(p, inv, i);
+            zablokuj(p, inv, i, Material.PAPER);
         }
         if (drugaReka) {
-            zablokuj(p, inv, SLOT_DRUGIEJ_REKI);
+            zablokuj(p, inv, SLOT_DRUGIEJ_REKI, ladunek ? Material.ARROW : Material.PAPER);
         }
         if (inv.getHeldItemSlot() < ZABLOKOWANE) {
             inv.setHeldItemSlot(SLOT_BRONI);
@@ -114,12 +120,15 @@ public final class Sloty implements Listener {
     }
 
     /** Wstawia znacznik do slotu; przedmiot, który tam leżał, wraca do ekwipunku albo wypada na ziemię. */
-    private void zablokuj(Player p, PlayerInventory inv, int i) {
+    private void zablokuj(Player p, PlayerInventory inv, int i, Material material) {
         ItemStack s = inv.getItem(i);
         if (znacznik(s)) {
+            if (s.getType() != material) {
+                inv.setItem(i, nowyZnacznik(material));
+            }
             return;
         }
-        inv.setItem(i, nowyZnacznik());
+        inv.setItem(i, nowyZnacznik(material));
         if (s != null && s.getType() != Material.AIR) {
             HashMap<Integer, ItemStack> reszta = inv.addItem(s);
             for (ItemStack r : reszta.values()) {
@@ -211,6 +220,24 @@ public final class Sloty implements Listener {
         boolean blokada = drugaReka && !pomijany(e.getPlayer().getGameMode());
         if (blokada || znacznik(e.getMainHandItem()) || znacznik(e.getOffHandItem())) {
             e.setCancelled(true);
+        }
+    }
+
+    // Ładunek w drugiej ręce: niewidoczna strzała-znacznik, dzięki której różdżka (łuk) i kostur (kusza)
+    // dają się naciągnąć bez strzał w ekwipunku. Ładunek się nie zużywa.
+    @EventHandler(priority = EventPriority.HIGH)
+    public void strzal(org.bukkit.event.entity.EntityShootBowEvent e) {
+        if (ladunek && drugaReka && e.getEntity() instanceof Player p && !pomijany(p.getGameMode())) {
+            e.setConsumeItem(false);
+            zaChwile(p);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void ladowanieKuszy(io.papermc.paper.event.entity.EntityLoadCrossbowEvent e) {
+        if (ladunek && drugaReka && e.getEntity() instanceof Player p && !pomijany(p.getGameMode())) {
+            e.setConsumeItem(false);
+            zaChwile(p);
         }
     }
 }
