@@ -31,6 +31,7 @@ public final class Sloty implements Listener {
 
     private static final int ZABLOKOWANE = 4; // sloty 0..3
     private static final int SLOT_BRONI = 4;  // klawisz 5
+    private static final int SLOT_DRUGIEJ_REKI = 40;
 
     private final JavaPlugin plugin;
     private final NamespacedKey klucz;
@@ -39,12 +40,14 @@ public final class Sloty implements Listener {
     private final boolean pomijajCreative;
     private final boolean zawijanie;
     private final boolean zawijanieWTyl;
+    private final boolean drugaReka;
 
     public Sloty(JavaPlugin plugin) {
         this.plugin = plugin;
         pomijajCreative = plugin.getConfig().getBoolean("sloty.pomijaj-creative", true);
         zawijanieWTyl = plugin.getConfig().getBoolean("sloty.zawijanie-kolkiem-w-tyl", true);
         zawijanie = plugin.getConfig().getBoolean("sloty.zawijanie-kolkiem", true);
+        drugaReka = plugin.getConfig().getBoolean("sloty.blokuj-druga-reke", true);
         klucz = new NamespacedKey(plugin, "znacznik");
         staryKlucz = new NamespacedKey("drpg-sloty", "znacznik");
         model = new NamespacedKey("drpg", "pusty");
@@ -100,20 +103,28 @@ public final class Sloty implements Listener {
         }
         PlayerInventory inv = p.getInventory();
         for (int i = 0; i < ZABLOKOWANE; i++) {
-            ItemStack s = inv.getItem(i);
-            if (znacznik(s)) {
-                continue;
-            }
-            inv.setItem(i, nowyZnacznik());
-            if (s != null && s.getType() != Material.AIR) {
-                HashMap<Integer, ItemStack> reszta = inv.addItem(s);
-                for (ItemStack r : reszta.values()) {
-                    p.getWorld().dropItemNaturally(p.getLocation(), r);
-                }
-            }
+            zablokuj(p, inv, i);
+        }
+        if (drugaReka) {
+            zablokuj(p, inv, SLOT_DRUGIEJ_REKI);
         }
         if (inv.getHeldItemSlot() < ZABLOKOWANE) {
             inv.setHeldItemSlot(SLOT_BRONI);
+        }
+    }
+
+    /** Wstawia znacznik do slotu; przedmiot, który tam leżał, wraca do ekwipunku albo wypada na ziemię. */
+    private void zablokuj(Player p, PlayerInventory inv, int i) {
+        ItemStack s = inv.getItem(i);
+        if (znacznik(s)) {
+            return;
+        }
+        inv.setItem(i, nowyZnacznik());
+        if (s != null && s.getType() != Material.AIR) {
+            HashMap<Integer, ItemStack> reszta = inv.addItem(s);
+            for (ItemStack r : reszta.values()) {
+                p.getWorld().dropItemNaturally(p.getLocation(), r);
+            }
         }
     }
 
@@ -197,7 +208,8 @@ public final class Sloty implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void zamianaRak(PlayerSwapHandItemsEvent e) {
-        if (znacznik(e.getMainHandItem()) || znacznik(e.getOffHandItem())) {
+        boolean blokada = drugaReka && !pomijany(e.getPlayer().getGameMode());
+        if (blokada || znacznik(e.getMainHandItem()) || znacznik(e.getOffHandItem())) {
             e.setCancelled(true);
         }
     }

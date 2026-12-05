@@ -129,36 +129,38 @@ mcrpg_wlocznia_switu_plus7:
   - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
   - skill{s=SWIT7_TRAF_WOJOWNIK} @target ~onAttack
 
-mcrpg_tarcza_switu:
-  Id: SHIELD
-  Display: '<#D6D6D6><b>Tarcza Świtu'
-  Lore:
-  - '<#8C8C8C>Tarcza'
-  - ''
-  # TODO: statystyki z dokumentu „Zestaw Świtu”
-  - '<#FFD98A>Seria Świtu'
-  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
-  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Options:
-    ItemModel: mcrpg:tarcza_switu
+# 5.12 wyłączone na razie (decyzja Zielu)
+#mcrpg_tarcza_switu:
+#  Id: SHIELD
+#  Display: '<#D6D6D6><b>Tarcza Świtu'
+#  Lore:
+#  - '<#8C8C8C>Tarcza'
+#  - ''
+#  # TODO: statystyki z dokumentu „Zestaw Świtu”
+#  - '<#FFD98A>Seria Świtu'
+#  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+#  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+#  Options:
+#    ItemModel: mcrpg:tarcza_switu
 
-mcrpg_tarcza_switu_plus7:
-  Id: SHIELD
-  Display: '<#D6D6D6><b>Tarcza Świtu +7'
-  Lore:
-  - '<#8C8C8C>Tarcza'
-  - ''
-  # TODO: statystyki z dokumentu „Zestaw Świtu”
-  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
-  - ''
-  - '<#FFD98A>Seria Świtu'
-  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
-  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
-  Options:
-    ItemModel: mcrpg:tarcza_switu_plus7
-  Skills:
-  - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
-  - skill{s=SWIT7_TRAF_WOJOWNIK} @self ~onBlock
+# 5.12 wyłączone na razie (decyzja Zielu)
+#mcrpg_tarcza_switu_plus7:
+#  Id: SHIELD
+#  Display: '<#D6D6D6><b>Tarcza Świtu +7'
+#  Lore:
+#  - '<#8C8C8C>Tarcza'
+#  - ''
+#  # TODO: statystyki z dokumentu „Zestaw Świtu”
+#  - '<#FFC45C>✦ Blask Świtu <#8C8C8C>(od +7)'
+#  - ''
+#  - '<#FFD98A>Seria Świtu'
+#  - '<#8C8C8C>Wymagany poziom 5 · Wojownik'
+#  - '<#4D4D4D>ᴍᴄɢʀᴀᴍʏ.ᴘʟ'
+#  Options:
+#    ItemModel: mcrpg:tarcza_switu_plus7
+#  Skills:
+#  - skill{s=SWIT7_BRON_WOJOWNIK} @self ~onTimer:10
+#  - skill{s=SWIT7_TRAF_WOJOWNIK} @self ~onBlock
 
 mcrpg_luk_switu:
   Id: BOW
